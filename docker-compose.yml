@@ -1,0 +1,51 @@
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+    command: ['--config.file=/etc/prometheus/prometheus.yml','--storage.tsdb.path=/prometheus','--web.enable-lifecycle']
+    ports: ['9090:9090']
+    depends_on: [exporter, blackbox, alertmanager]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports: ['9093:9093']
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.3.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ['3000:3000']
+    depends_on: [prometheus, loki]
+    restart: unless-stopped
+  loki:
+    image: grafana/loki:3.2.1
+    command: ['-config.file=/etc/loki/config.yml']
+    volumes:
+      - ./loki/config.yml:/etc/loki/config.yml:ro
+    ports: ['3100:3100']
+    restart: unless-stopped
+  promtail:
+    image: grafana/promtail:3.2.1
+    command: ['-config.file=/etc/promtail/config.yml']
+    volumes:
+      - ./promtail/config.yml:/etc/promtail/config.yml:ro
+    depends_on: [loki]
+    restart: unless-stopped
+  exporter:
+    build: ./exporter
+    ports: ['9105:9105']
+    restart: unless-stopped
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    volumes:
+      - ./blackbox/config.yml:/etc/blackbox_exporter/config.yml:ro
+    ports: ['9115:9115']
+    restart: unless-stopped

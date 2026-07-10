@@ -1,0 +1,17 @@
+groups:
+  - name: reliability
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Target {{ $labels.instance }} down'
+      - alert: HighErrorRate
+        expr: rate(app_http_requests_total{status=~"5.."}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'High 5xx rate'

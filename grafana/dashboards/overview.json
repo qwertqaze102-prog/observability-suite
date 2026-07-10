@@ -1,0 +1,14 @@
+{
+  "title": "Service Overview",
+  "uid": "obs-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["observability"],
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id":1,"type":"timeseries","title":"Request rate","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"sum(rate(app_http_requests_total[5m]))","refId":"A"}]},
+    {"id":2,"type":"timeseries","title":"Errors","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"sum(rate(app_http_requests_total{status=\"5xx\"}[5m]))","refId":"A"}]},
+    {"id":3,"type":"stat","title":"App up","gridPos":{"h":4,"w":6,"x":0,"y":8},"targets":[{"expr":"app_up","refId":"A"}]}
+  ]
+}

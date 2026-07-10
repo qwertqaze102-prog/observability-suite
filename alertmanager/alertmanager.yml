@@ -1,0 +1,8 @@
+route:
+  receiver: default
+  group_by: ['alertname', 'severity']
+receivers:
+  - name: default
+    webhook_configs:
+      - url: http://exporter:9105/alert-webhook
+        send_resolved: true
