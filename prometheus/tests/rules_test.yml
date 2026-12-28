@@ -18,3 +18,17 @@ tests:
               instance: exporter:9105
             exp_annotations:
               summary: 'Target exporter:9105 down'
+  - interval: 1m
+    input_series:
+      - series: 'app_http_requests_total{job="app-exporter", status="500"}'
+        values: '0+60x15'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: app-exporter
+              status: "500"
+            exp_annotations:
+              summary: 'High 5xx rate'
