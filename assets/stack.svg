@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="observability-suite stack">
+  <rect width="880" height="220" rx="12" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700">observability-suite · metrics, logs, probes &amp; alerting</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+    <rect x="28" y="64" width="160" height="62" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="108" y="90" text-anchor="middle" fill="#38bdf8" font-weight="700">app-exporter</text>
+    <text x="108" y="109" text-anchor="middle" fill="#cbd5e1">/metrics · /healthz</text>
+
+    <rect x="28" y="140" width="160" height="54" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="108" y="164" text-anchor="middle" fill="#4ade80" font-weight="700">blackbox-exporter</text>
+    <text x="108" y="181" text-anchor="middle" fill="#cbd5e1">HTTP SLA · TLS expiry</text>
+
+    <line x1="188" y1="95" x2="240" y2="95" stroke="#64748b" stroke-width="2"/>
+    <line x1="188" y1="167" x2="240" y2="112" stroke="#64748b" stroke-width="2"/>
+
+    <rect x="240" y="64" width="180" height="62" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="330" y="90" text-anchor="middle" fill="#fbbf24" font-weight="700">Prometheus</text>
+    <text x="330" y="109" text-anchor="middle" fill="#cbd5e1">rules.yml · promtool</text>
+
+    <rect x="240" y="140" width="180" height="54" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="330" y="164" text-anchor="middle" fill="#a78bfa" font-weight="700">Promtail → Loki</text>
+    <text x="330" y="181" text-anchor="middle" fill="#cbd5e1">TSDB v13 · 30d retain</text>
+
+    <line x1="420" y1="95" x2="478" y2="95" stroke="#64748b" stroke-width="2"/>
+    <line x1="420" y1="112" x2="478" y2="164" stroke="#64748b" stroke-width="2"/>
+    <line x1="420" y1="167" x2="478" y2="167" stroke="#64748b" stroke-width="2"/>
+
+    <rect x="478" y="64" width="182" height="62" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="569" y="90" text-anchor="middle" fill="#fb7185" font-weight="700">Alertmanager</text>
+    <text x="569" y="109" text-anchor="middle" fill="#cbd5e1">Telegram template</text>
+
+    <rect x="478" y="140" width="182" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="569" y="164" text-anchor="middle" fill="#38bdf8" font-weight="700">Grafana</text>
+    <text x="569" y="181" text-anchor="middle" fill="#cbd5e1">overview + SLA panels</text>
+
+    <line x1="660" y1="95" x2="700" y2="95" stroke="#64748b" stroke-width="2"/>
+    <rect x="700" y="64" width="152" height="130" rx="8" fill="#111827" stroke="#475569"/>
+    <text x="776" y="104" text-anchor="middle" fill="#e2e8f0" font-weight="700">On-Call</text>
+    <text x="776" y="128" text-anchor="middle" fill="#94a3b8">Webhook relay</text>
+    <text x="776" y="148" text-anchor="middle" fill="#94a3b8">Runbook links</text>
+    <text x="776" y="168" text-anchor="middle" fill="#4ade80">CI tested</text>
+  </g>
+</svg>

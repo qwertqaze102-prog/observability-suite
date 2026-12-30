@@ -3,12 +3,79 @@
   "uid": "obs-overview",
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
-  "tags": ["observability"],
-  "time": {"from": "now-1h", "to": "now"},
+  "version": 2,
+  "tags": ["observability", "prometheus", "blackbox"],
+  "time": { "from": "now-1h", "to": "now" },
   "panels": [
-    {"id":1,"type":"timeseries","title":"Request rate","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"sum(rate(app_http_requests_total[5m]))","refId":"A"}]},
-    {"id":2,"type":"timeseries","title":"Errors","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"sum(rate(app_http_requests_total{status=\"5xx\"}[5m]))","refId":"A"}]},
-    {"id":3,"type":"stat","title":"App up","gridPos":{"h":4,"w":6,"x":0,"y":8},"targets":[{"expr":"app_up","refId":"A"}]}
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request rate",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(rate(app_http_requests_total[5m]))", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Errors",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(app_http_requests_total{status=\"5xx\"}[5m]))", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "App up",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 8 },
+      "targets": [{ "expr": "app_up", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Blackbox HTTP SLA (24h)",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "yellow", "value": 0.99 },
+              { "color": "green", "value": 0.995 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [{ "expr": "avg_over_time(probe_success{job=\"blackbox\"}[24h])", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "TLS Certificate Expiry (days)",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "d",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "yellow", "value": 14 },
+              { "color": "green", "value": 30 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [{ "expr": "(probe_ssl_earliest_cert_expiry{job=\"blackbox\"} - time()) / 86400", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Blackbox Probe Duration (s)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 8 },
+      "targets": [{ "expr": "probe_duration_seconds{job=\"blackbox\"}", "legendFormat": "{{instance}}", "refId": "A" }]
+    }
   ]
 }

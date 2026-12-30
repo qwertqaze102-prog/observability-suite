@@ -1,0 +1,15 @@
+{{ define "telegram.title" -}}
+[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }} ({{ .CommonLabels.severity | default "info" }})
+{{- end }}
+
+{{ define "telegram.message" -}}
+{{ range .Alerts -}}
+<b>Status:</b> {{ .Status | toUpper }}
+<b>Alert:</b> {{ .Labels.alertname }}
+<b>Severity:</b> {{ .Labels.severity | default "unknown" }}
+<b>Instance:</b> {{ .Labels.instance | default "n/a" }}
+<b>Summary:</b> {{ .Annotations.summary | default "no summary" }}
+{{ if .Annotations.runbook_url }}<b>Runbook:</b> {{ .Annotations.runbook_url }}{{ end }}
+---
+{{ end -}}
+{{- end }}

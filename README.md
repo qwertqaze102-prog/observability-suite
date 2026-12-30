@@ -4,7 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
 ![Prometheus + Grafana](https://img.shields.io/badge/Stack-Prometheus%20%7C%20Grafana%20%7C%20Loki-f59e0b?style=flat-square)
 
-Turnkey observability stack for services and infrastructure: metrics, logs, blackbox probing, alert routing, dashboards-as-code, and an operational runbook.
+Turnkey observability stack for services and infrastructure: metrics, logs (Loki TSDB v13 with compactor & 30-day retention), blackbox SLA/TLS probing, Alertmanager Telegram/webhook template, dashboards-as-code, and an operational runbook.
+
+![observability-suite stack](assets/stack.svg)
 
 ## Telemetry Pipeline
 

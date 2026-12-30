@@ -1,8 +1,31 @@
 route:
   receiver: default
   group_by: ['alertname', 'severity']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers:
+        - severity = "critical"
+      receiver: default
+      continue: true
+    - matchers:
+        - severity = "critical"
+      receiver: telegram-webhook-example
+      continue: false
+
+templates:
+  - /etc/alertmanager/templates/*.tmpl
+
 receivers:
   - name: default
     webhook_configs:
       - url: http://exporter:9105/alert-webhook
         send_resolved: true
+  # Sanitized reference receiver — substitute bot/webhook endpoint via secret env or config render.
+  - name: telegram-webhook-example
+    webhook_configs:
+      - url: http://alert-relay.internal:8080/telegram
+        send_resolved: true
+        http_config:
+          follow_redirects: true
